@@ -1,29 +1,9 @@
-% Paste-ready additions to the report appendices for Part F.
-% Appendix A lists the two MATLAB scripts of Part F as code; Appendix B
-% lists the four simulation runs with their links. Adapt the formatting to
-% whatever the existing appendix entries use.
-% Requires in the main.tex preamble (skip if Appendix A already sets up
-% listings for the other parts):
-%   \usepackage{listings}
-%   \lstset{basicstyle=\ttfamily\footnotesize, breaklines=true,
-%           columns=fullflexible, keepspaces=true}
-% Cross-references (\ref{tab:F2harmonics}) resolve once pasted into the
-% full report; they do not resolve if this file is compiled on its own.
-
-% ---------------------------------------------------------------------------
-% Appendix A: scripts used in Part F
-% ---------------------------------------------------------------------------
-
 \paragraph{F2\_figures.m}
 MATLAB script that reads \texttt{simulation\_data.csv}, normalises the
 forces with the steady values of Part~F1 and produces the two figures of
 Part~F2 (the force loops and the time series), saved as PNG and vector PDF.
 
 \begin{lstlisting}[language=Matlab]
-% Part F2 figures from simulation_data.csv, using the periodic last period t = 1 ... 2 (21 points, closed curves) for the force plots against Omega1/Omega0
-% Forces are normalised like in Part E with Fx,steady = -1.9485, Fy,steady = -5.5283 (F1 steady run at Omega = +10), so the quasi-steady references are a parabola (Fx) and a line (Fy)
-% Output: PNG (300 dpi) and vector PDF, saved in "Figures for F2"
-
 clear; close all; clc;
 
 % constants: Omega0 and the steady forces at Omega = +10 (from the F1 run)
@@ -192,9 +172,6 @@ $\sin(2\pi t)$ to the last period of $F_x$ and $F_y$; its output is the set
 of values quoted in Part~F2 (Table~\ref{tab:F2harmonics}).
 
 \begin{lstlisting}[language=Matlab]
-% Part F2 stats from simulation_data.csv: harmonic analysis of Fx and Fy over the last period t = 1 ... 2 (21 points)
-% Fits a constant plus the first and second harmonics of sin(2*pi*t), with t' = t - 1 and w = 2*pi, and writes the Fy phase as A cos(w t' + th) relative to its quasi-steady response of the F1 steady run at Omega1 = +10
-% Output: one summary table with the numbers of Table 6.2 and the Fy lag, plus the remaining values quoted in Part F2
 
 clear; close all; clc;
 
@@ -241,11 +218,11 @@ m  = h1 & tp >= 0.05 - 1e-9; %avoid extrapolation at t' = 0
 fprintf('half-period repeat of Fx: %.4f\n', ...
         max(abs(interp1(tp(~h1) - 0.5, sig{1,2}(~h1), tp(m)) - sig{1,2}(m))));
 \end{lstlisting}
-
 % ---------------------------------------------------------------------------
 % Appendix B: Part F simulation runs
 % All runs: mu = 0.1, rho = 1, R1 = 0.5, R2 = 1, e = 0.2, quadratic elements
-% of size 0.05. The run names double as link texts, so no URL overflows.
+% of size 0.05. Needs \usepackage{tabularx} in the preamble; the run names
+% wrap inside the last column, so the table never leaves the text width.
 % Link-to-run assignment confirmed against the run order of README.md.
 % ---------------------------------------------------------------------------
 
@@ -254,20 +231,20 @@ fprintf('half-period repeat of Fx: %.4f\n', ...
 \caption{Part~F simulation runs. All runs use $\mu = 0.1$, $\rho = 1$,
 $R_1 = 0.5$, $R_2 = 1$, $e = 0.2$ and quadratic elements of size $0.05$.}
 \label{tab:runsF}
-\footnotesize
-\begin{tabular}{@{}llp{3.1cm}p{5.9cm}@{}}
+\small
+\noindent\begin{tabularx}{\linewidth}{@{}ll>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}X@{}}
 \toprule
 Model & $\Omega_1$ & Method & Run (link) \\
 \midrule
 Navier--Stokes & $+10$ & steady
-  & \href{https://tue-ap.evalf.io/apps/!58UmbLmqjXm/versions/!jEgbpmup4uJ/runs/!XR1g8sDVUph}{F1 NS Omega+10 mu0.1 e0.2 steady} \\
+  & \href{https://tue-ap.evalf.io/apps/!58UmbLmqjXm/versions/!jEgbpmup4uJ/runs/!XR1g8sDVUph}{\texttt{F1 NS Omega+10 mu0.1 e0.2 steady}} \\
 Navier--Stokes & $-10$ & steady
-  & \href{https://tue-ap.evalf.io/apps/!58UmbLmqjXm/versions/!jEgbpmup4uJ/runs/!hHnfmpnE7RQ}{F1 NS Omega-10 mu0.1 e0.2 steady} \\
+  & \href{https://tue-ap.evalf.io/apps/!58UmbLmqjXm/versions/!jEgbpmup4uJ/runs/!hHnfmpnE7RQ}{\texttt{F1 NS Omega-10 mu0.1 e0.2 steady}} \\
 Stokes & $+10$ & steady
-  & \href{https://tue-ap.evalf.io/apps/!58UmbLmqjXm/versions/!jEgbpmup4uJ/runs/!V38UqfPKg6F}{F1 Stokes Omega+10 mu0.1 e0.2 steady} \\
-Navier--Stokes & $10\sin(2\pi t)$ & {\raggedright Crank--Nicolson,
-  $\Delta t = 0.05$, $t_{\mathrm{end}} = 2$\par}
-  & \href{https://tue-ap.evalf.io/apps/!58UmbLmqjXm/versions/!jEgbpmup4uJ/runs/!AHCFVYMnVSY}{F2 NS Omega10sin(2pi t) mu0.1 e0.2 CN} \\
+  & \href{https://tue-ap.evalf.io/apps/!58UmbLmqjXm/versions/!jEgbpmup4uJ/runs/!V38UqfPKg6F}{\texttt{F1 Stokes Omega+10 mu0.1 e0.2 steady}} \\
+Navier--Stokes & $10\sin(2\pi t)$ & Crank--Nicolson,
+  $\Delta t = 0.05$, $t_{\mathrm{end}} = 2$
+  & \href{https://tue-ap.evalf.io/apps/!58UmbLmqjXm/versions/!jEgbpmup4uJ/runs/!AHCFVYMnVSY}{\texttt{F2 NS Omega10sin(2pi t) mu0.1 e0.2 CN}} \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{table}

@@ -1,15 +1,12 @@
-% Part F2 figures from simulation_data.csv. Uses the periodic last period
-% t = 1 ... 2 (21 points, closed curves) for the force plots against
-% Omega1/Omega0. Forces are normalised like in Part E with
-% Fx,steady = -1.9485, Fy,steady = -5.5283 (F1 steady run at Omega = +10),
-% so the quasi-steady references are a parabola (Fx) and a line (Fy).
-% Output: PNG (300 dpi) and vector PDF, saved in "Figures for F2".
+% Part F2 figures from simulation_data.csv, using the periodic last period t = 1 ... 2 (21 points, closed curves) for the force plots against Omega1/Omega0
+% Forces are normalised like in Part E with Fx,steady = -1.9485, Fy,steady = -5.5283 (F1 steady run at Omega = +10), so the quasi-steady references are a parabola (Fx) and a line (Fy)
+% Output: PNG (300 dpi) and vector PDF, saved in "Figures for F2"
 
 clear; close all; clc;
 
 %% Load data and normalise
 D = readtable('simulation_data.csv');
-t = D.t;   % time, 0 ... 2
+t = D.t;  % time, 0 ... 2
 om = 10*sin(2*pi*t)/10;   % Omega1/Omega0 = sin(2*pi*t)
 fxn = D.Fx/(-1.9485);   % Fx/Fx,steady
 fyn = D.Fy/(-5.5283);   % Fy/Fy,steady

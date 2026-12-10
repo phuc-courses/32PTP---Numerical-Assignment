@@ -27,15 +27,16 @@ grey = [0.35 0.35 0.35];  %colour for reference curves
 black = [0.00 0.00 0.00];  %colour for Omega1 (time series)
 
 %% Main figure: Fx and Fy versus Omega1/Omega0 (last period)
-fig1 = newfig(1000, 590);
+% drawn at final print size: width \textwidth ~ 6.3 in in the report
+fig1 = newfig(6.3, 3.7);
 tl   = tiledlayout(1,2, 'TileSpacing','compact', 'Padding','compact');
-title(tl, sprintf('\\Omega_0 = %g,  P = 1', OM0), 'FontSize', 12, 'FontWeight', 'bold');
+title(tl, sprintf('\\Omega_0 = %g,  P = 1', OM0), 'FontSize', 10, 'FontWeight', 'bold');
 
 ref = -1:0.01:1;  %smooth x-values for the reference curves
 
 % left panel: Fx
 ax1 = nexttile(tl); hold(ax1,'on'); box(ax1,'on'); grid(ax1,'on');
-ax1.GridAlpha = 0.3;  ax1.FontSize = 11;  ax1.LineWidth = 0.8;
+ax1.GridAlpha = 0.3;  ax1.FontSize = 8;  ax1.LineWidth = 0.8;
 
 h_qs = plot(ax1, ref, ref.^2, '--', 'Color', grey, 'LineWidth', 1.0);  %quasi-steady: parabola
 h_st = plot(ax1, [-1 1], [0 0], ':', 'Color', grey, 'LineWidth', 1.3); %Stokes: zero force
@@ -51,14 +52,14 @@ axis(ax1, 'square');
 xlim(ax1, [-1.05 1.05]);  ylim(ax1, [-1.05 1.05]);
 xticks(ax1, -1:0.5:1);   yticks(ax1, -1:0.5:1);
 xlabel(ax1, '\Omega_1/\Omega_0');  ylabel(ax1, 'F_x/F_{x,steady}');
-title(ax1, 'Navier-Stokes, F_x', 'FontSize', 12);
+title(ax1, 'Navier-Stokes, F_x', 'FontSize', 9);
 legend(ax1, [h_ns h_qs h_st h_s1], ...
        {'Navier-Stokes','quasi-steady (\propto \Omega^2)','Stokes (predicted)','start, t = 1'}, ...
-       'Location','south', 'FontSize', 10);
+       'Location','south', 'FontSize', 8);
 
 % right panel: Fy
 ax2 = nexttile(tl); hold(ax2,'on'); box(ax2,'on'); grid(ax2,'on');
-ax2.GridAlpha = 0.3;  ax2.FontSize = 11;  ax2.LineWidth = 0.8;
+ax2.GridAlpha = 0.3;  ax2.FontSize = 8;  ax2.LineWidth = 0.8;
 
 h_qs2 = plot(ax2, ref, ref, '--', 'Color', grey, 'LineWidth', 1.0);  %quasi-steady = Stokes: line
 h_ns2 = plot(ax2, omp, fyp, '-', 'Color', red, 'LineWidth', 1.5, ...
@@ -73,18 +74,18 @@ axis(ax2, 'square');
 xlim(ax2, [-1.05 1.05]);  ylim(ax2, [-1.05 1.05]);
 xticks(ax2, -1:0.5:1);   yticks(ax2, -1:0.5:1);
 xlabel(ax2, '\Omega_1/\Omega_0');  ylabel(ax2, 'F_y/F_{y,steady}');
-title(ax2, 'Navier-Stokes, F_y', 'FontSize', 12);
+title(ax2, 'Navier-Stokes, F_y', 'FontSize', 9);
 legend(ax2, [h_ns2 h_qs2 h_s2], ...
        {'Navier-Stokes','quasi-steady / Stokes (\propto \Omega)','start, t = 1'}, ...
-       'Location','northwest', 'FontSize', 10);
+       'Location','northwest', 'FontSize', 8);
 
 %% Supporting figure: time series, analysed period t = 1 ... 2 shaded
-fig2 = newfig(900, 640);
+fig2 = newfig(5.7, 4.05);
 tl2  = tiledlayout(2,1, 'TileSpacing','compact', 'Padding','compact');
 
 % top: Omega1/Omega0 and Fx
 axT = nexttile(tl2); hold(axT,'on'); box(axT,'on'); grid(axT,'on');
-axT.GridAlpha = 0.3;  axT.FontSize = 11;  axT.LineWidth = 0.8;
+axT.GridAlpha = 0.3;  axT.FontSize = 8;  axT.LineWidth = 0.8;
 h_o1 = plot(axT, t, om, '--', 'Color', black, 'LineWidth', 1.5, ...
             'Marker','o', 'MarkerSize',4, 'MarkerFaceColor','w');
 h_f1 = plot(axT, t, fxn, '-', 'Color', blue, 'LineWidth', 1.5, ...
@@ -94,14 +95,14 @@ xticks(axT, 0:0.25:2);  yticks(axT, -1:0.5:1);
 set(axT, 'XTickLabel', []);  % shared time axis: labels only on the bottom panel
 ylabel(axT, '\Omega_1/\Omega_0,  F_x/F_{x,steady}');
 legend(axT, [h_o1 h_f1], {'\Omega_1/\Omega_0','F_x/F_{x,steady}'}, ...
-       'Location','northeast', 'FontSize', 10, 'AutoUpdate','off');
+       'Location','northeast', 'FontSize', 8, 'AutoUpdate','off');
 shade(axT, 1, 2); %highlight the analysed period
-text(axT, 1.85, 0.62, 'analysed period', 'HorizontalAlignment', 'center', ...
-     'FontSize', 9, 'Color', grey);
+text(axT, 1.25, -0.95, 'analysed period', 'HorizontalAlignment', 'center', ...
+     'FontSize', 8, 'Color', grey);
 
 % bottom: Omega1/Omega0 and Fy
 axB = nexttile(tl2); hold(axB,'on'); box(axB,'on'); grid(axB,'on');
-axB.GridAlpha = 0.3;  axB.FontSize = 11;  axB.LineWidth = 0.8;
+axB.GridAlpha = 0.3;  axB.FontSize = 8;  axB.LineWidth = 0.8;
 h_o2 = plot(axB, t, om, '--', 'Color', black, 'LineWidth', 1.5, ...
             'Marker','o', 'MarkerSize',4, 'MarkerFaceColor','w');
 h_f2 = plot(axB, t, fyn, '-', 'Color', red,  'LineWidth', 1.5, ...
@@ -110,10 +111,10 @@ xlim(axB, [0 2]);  ylim(axB, [-1.15 1.15]);
 xticks(axB, 0:0.25:2);  yticks(axB, -1:0.5:1);
 xlabel(axB, 'Time');  ylabel(axB, '\Omega_1/\Omega_0,  F_y/F_{y,steady}');
 legend(axB, [h_o2 h_f2], {'\Omega_1/\Omega_0','F_y/F_{y,steady}'}, ...
-       'Location','northeast', 'FontSize', 10, 'AutoUpdate','off');
+       'Location','northeast', 'FontSize', 8, 'AutoUpdate','off');
 shade(axB, 1, 2);
-text(axB, 1.85, 0.62, 'analysed period', 'HorizontalAlignment', 'center', ...
-     'FontSize', 9, 'Color', grey);
+text(axB, 1.25, -0.95, 'analysed period', 'HorizontalAlignment', 'center', ...
+     'FontSize', 8, 'Color', grey);
 
 %% Export
 % PNG at 300 dpi for quick viewing, vector PDF for the LaTeX report
@@ -127,12 +128,12 @@ fprintf('figures exported to "%s"\n', out);
 
 %% Local functions
 
-% White figure of w-by-h pixels in the light theme.
+% White figure of w-by-h inches in the light theme (final print size).
 function fig = newfig(w, h)
     try                                % 'Theme' needs R2025a or newer
-        fig = figure('Color','w', 'Position',[80 80 w h], 'Theme','light');
+        fig = figure('Color','w', 'Units','inches', 'Position',[2 2 w h], 'Theme','light');
     catch                              % older MATLAB: plain white figure
-        fig = figure('Color','w', 'Position',[80 80 w h]);
+        fig = figure('Color','w', 'Units','inches', 'Position',[2 2 w h]);
     end
 end
 

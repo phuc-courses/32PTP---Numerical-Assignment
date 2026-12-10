@@ -106,8 +106,7 @@ mirror symmetry. This is exactly what Table~\ref{tab:F1steady} shows.
 Physically, $F_y$ is the classic journal-bearing result: the rotating
 cylinder drags fluid into the converging part of the gap, where the pressure
 rises; the net force is perpendicular to the line of centres, which is the
-$F_x = 0$ result derived above. Wannier solved the Stokes flow between
-eccentric rotating cylinders exactly [3]. Inertia leaves this mechanism
+$F_x = 0$ result derived above. Inertia leaves this mechanism
 almost untouched but adds a force along the line of centres, which is
 $F_x$.
 
@@ -135,9 +134,10 @@ the NS and Stokes patterns at $+10$ are visually indistinguishable.}
 
 Stokes flow is reversible: the equation is linear, contains no time
 derivative, and its solutions satisfy $v(-\Omega_1) = -v(\Omega_1)$
-pointwise [1]. Reversing the wall motion therefore reverses the entire velocity
+pointwise, as in the lecture notes. Reversing the wall motion therefore reverses the entire velocity
 field at once, and a marked fluid particle retraces its path. G.~I.~Taylor
-showed this with dye between concentric cylinders [2]. In a streamline picture, reversibility means that the $-\Omega_1$
+showed this with dye between concentric cylinders in his 1967 film
+\emph{Low Reynolds Number Flow}. In a streamline picture, reversibility means that the $-\Omega_1$
 pattern consists of the \emph{same curves} with all arrows reversed.
 
 The NS flow at $Re = 25$ is not reversible: the $-\Omega_1$ pattern in
@@ -294,7 +294,7 @@ and its measured $2\times$ amplitude is indeed negligible ($0.002$).
 
 \paragraph{What Stokes would predict.}
 For Stokes flow no new simulation is needed. The Stokes equation is linear
-and contains no time derivative [1], so the response at every instant is the
+and contains no time derivative, so the response at every instant is the
 quasi-steady one, Eq.~\eqref{eq:qs}: $F_y/F_{y,\mathrm{s}} =
 \Omega_1/\Omega_0$ exactly, the straight dashed line in
 Fig.~\ref{fig:F2main}, onto which the loop collapses and along which it is
@@ -315,20 +315,5 @@ attenuated. The shaded strip marks the analysed last period $t = 1\ldots2$;
 the first period still contains the start-up transient.}
 \label{fig:F2timeseries}
 \end{figure}
-
-\section*{References}
-\begin{enumerate}
-\item[{[1]}] Lecture notes 32PTP (Physics of Transport Phenomena),
-properties of the Stokes equation: linearity, reversibility and instantaneous
-response; Stokes' oscillating plate and the penetration depth.
-\item[{[2]}] G.~I.~Taylor, \emph{Low Reynolds Number Flow}, film, National
-Committee for Fluid Mechanics Films, MIT (1967); the dye un-mixing
-demonstration between concentric cylinders. \url{https://web.mit.edu/hml/ncfmf.html};
-reviewed in J.~Fluid Mech.\ \textbf{29}, 204--207 (1967),
-doi:10.1017/S0022112067230725.
-\item[{[3]}] G.~H.~Wannier, ``A contribution to the hydrodynamics of
-lubrication'', Quart.\ Appl.\ Math.\ \textbf{8}, 1--32 (1950); exact Stokes
-solution for two eccentric rotating cylinders.
-\end{enumerate}
 
 \end{document}

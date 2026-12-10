@@ -1,11 +1,3 @@
-% ============================================================================
-% PartF - body of Part F (eccentric cylinders), included from main.tex
-%   - paste or \input as-is; the \chapter heading comes from main.tex
-%   - figures are looked up in the images/ folder (main.tex \graphicspath):
-%     upload the two F2 PDFs and the three streamline JPGs there
-%   - F2 numbers come from F2_stats.m and F2_figures.m (Appendix Code)
-% ============================================================================
-
 \section{F1: Is The Flow Linear And Reversible?}
 \label{sec:F1}
 
@@ -67,9 +59,9 @@ F(-\Omega_1) = -F(\Omega_1).
 \end{equation}
 Table~\ref{tab:F1steady} tests this per model. For the NS runs,
 $-F(+10) = (+1.95,\,+5.53)$ while $F(-10) = (-1.95,\,+5.52)$: $F_y$ and $T$
-pass the test -- the mismatches of $0.06\%$ in $F_y$ and $0.01\%$ in $T$ are
+pass the test (the mismatches of $0.06\%$ in $F_y$ and $0.01\%$ in $T$ are
 numerical, since the mesh is not exactly mirror-symmetric about the line of
-centres -- but $F_x$ fails: it keeps its sign when the rotation is reversed.
+centres), but $F_x$ fails: it keeps its sign when the rotation is reversed.
 $F_x$ is \emph{even} in $\Omega_1$, while $F_y$ and $T$ are odd. The Stokes
 run has $F_x = 4\times 10^{-4}$, below $0.01\%$ of $|F_y|$ and hence a
 numerical zero. The Stokes run at $\Omega_1 = -10$ was not simulated (it is
@@ -100,16 +92,16 @@ for \emph{both} models: mirror symmetry alone makes $F_x$ even and $F_y$ odd
 in $\Omega_1$. For Stokes flow one more property holds: linearity,
 Eq.~\eqref{eq:linearity}. Combining the two,
 $F_x(-\Omega_1) = F_x(\Omega_1)$ and $F_x(-\Omega_1) = -F_x(\Omega_1)$, so
-$F_x = 0$ identically -- no matter what the eccentricity is. In Navier--Stokes
+$F_x = 0$ identically, no matter what the eccentricity is. In Navier--Stokes
 the argument breaks down because the equation is nonlinear: the inertial term
 $\rho\,(v\cdot\nabla)v$ is quadratic in the velocity, which itself scales
 with $\Omega_1$, so it produces a force contribution proportional to
-$\Omega_1^2$ -- even in $\Omega_1$, hence not forbidden by the mirror
-symmetry. This is exactly what Table~\ref{tab:F1steady} shows.
+$\Omega_1^2$, which is even in $\Omega_1$ and hence not forbidden by the
+mirror symmetry. This is exactly what Table~\ref{tab:F1steady} shows.
 
 Physically, $F_y$ is the classic journal-bearing result: the rotating
 cylinder drags fluid into the converging part of the gap, where the pressure
-rises, giving a net force perpendicular to the line of centres [3] -- in the
+rises; the net force is perpendicular to the line of centres [3]. In the
 exact Stokes solution for eccentric rotating cylinders, $F_x$ indeed
 vanishes. Inertia leaves this mechanism almost untouched but adds a force
 along the line of centres, which is $F_x$.
@@ -119,15 +111,15 @@ along the line of centres, which is $F_x$.
 \begin{figure}[htbp]
 \centering
 \begin{subfigure}{0.32\textwidth}
-\includegraphics[width=\linewidth]{F1 NS Omega+10 mu0.1 e0.2 steady.jpg}
+\includegraphics[width=\linewidth]{Streamline figures for F1/F1 NS Omega+10 mu0.1 e0.2 steady.jpg}
 \caption{NS, $\Omega_1 = +10$}
 \end{subfigure}\hfill
 \begin{subfigure}{0.32\textwidth}
-\includegraphics[width=\linewidth]{F1 NS Omega-10 mu0.1 e0.2 steady.jpg}
+\includegraphics[width=\linewidth]{Streamline figures for F1/F1 NS Omega-10 mu0.1 e0.2 steady.jpg}
 \caption{NS, $\Omega_1 = -10$}
 \end{subfigure}\hfill
 \begin{subfigure}{0.32\textwidth}
-\includegraphics[width=\linewidth]{F1 Stokes Omega+10 mu0.1 e0.2 steady.jpg}
+\includegraphics[width=\linewidth]{Streamline figures for F1/F1 Stokes Omega+10 mu0.1 e0.2 steady.jpg}
 \caption{Stokes, $\Omega_1 = +10$}
 \end{subfigure}
 \caption{Streamlines of the three steady runs. The $-10$ pattern is the
@@ -139,17 +131,17 @@ the NS and Stokes patterns at $+10$ are visually indistinguishable.}
 Stokes flow is reversible: the equation is linear, contains no time
 derivative, and its solutions satisfy $v(-\Omega_1) = -v(\Omega_1)$
 pointwise [1]. Reversing the wall motion therefore reverses the entire velocity
-field at once, and a marked fluid particle retraces its path -- the effect
-demonstrated in G.~I.~Taylor's dye experiment between concentric cylinders
-[2]. In a streamline picture, reversibility means that the $-\Omega_1$
+field at once, and a marked fluid particle retraces its path. G.~I.~Taylor
+showed this with dye between concentric cylinders [2]. In a streamline picture, reversibility means that the $-\Omega_1$
 pattern consists of the \emph{same curves} with all arrows reversed.
 
 The NS flow at $Re = 25$ is not reversible: the $-\Omega_1$ pattern in
 Fig.~\ref{fig:F1streamlines}(b) is the mirror image of the $+\Omega_1$
 pattern, not the same curves traversed backwards. In practice the difference between the NS and Stokes streamline patterns is
-subtle at this Reynolds number -- both show nearly closed, almost circular
-streamlines filling the gap -- so the force signature $F_x \neq 0$, not the
-streamlines, is the reliable indicator of broken reversibility here.
+subtle at this Reynolds number: both show nearly closed, almost circular
+streamlines filling the gap. The force signature $F_x \neq 0$, not the
+streamlines, is therefore the reliable indicator of broken reversibility
+here.
 
 \section{F2: How Does The Non-Linearity Show Up In The Time-Dependent Forces?}
 \label{sec:F2}
@@ -168,8 +160,8 @@ repeats after half a period to within $0.003$, while $F_y$ and $T$ change
 sign over half a period to within $0.012$ and $0.048$, respectively. Two
 simulated periods are not enough to establish periodicity rigorously; the
 half-period checks are the evidence available. The first period still
-contains the start-up transient from the initial rest -- even its settled
-second half deviates from the last period by up to $0.25$ in $F_y$ -- so the
+contains the start-up transient from the initial rest (even its settled
+second half deviates from the last period by up to $0.25$ in $F_y$), so the
 transient has largely died out by $t = 1$.
 
 Everything is normalised as in Part~E: the rotation by
@@ -184,15 +176,15 @@ choice the quasi-steady responses are universal curves,
 \quad\text{(parabola)}.
 \label{eq:qs}
 \end{equation}
-These are leading-order assumptions -- they extrapolate the two steady end
-points to all intermediate $\Omega_1$ -- which is why they are labelled
+These are leading-order assumptions: they extrapolate the two steady end
+points to all intermediate $\Omega_1$, which is why they are labelled
 ``quasi-steady'' in the figures.
 
 \subsection{The Two Force Loops}
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=\textwidth]{F2_main_forces.pdf}
+\includegraphics[width=\textwidth]{Figures for F2/F2_main_forces.pdf}
 \caption{Forces over the last period versus $\Omega_1/\Omega_0$. Left:
 $F_x/F_{x,\mathrm{s}}$ (blue) forms a mirror-symmetric figure eight that
 crosses itself at $\Omega_1/\Omega_0 = 0$ at a value of $0.22$ and is
@@ -222,8 +214,8 @@ constant plus the first and second harmonics of $\sin(2\pi t)$
 \end{table}
 
 Figure~\ref{fig:F2main} shows the two normalised force loops;
-Table~\ref{tab:F2harmonics} quantifies them. The two forces behave in
-completely different ways.
+Table~\ref{tab:F2harmonics} quantifies them. The two forces behave
+differently.
 
 \paragraph{$F_x$: frequency doubling.}
 $F_x$ has no $1\times$ component at all (amplitude $0.001$, i.e.\ $0.2\%$ of
@@ -259,49 +251,57 @@ Stokes flow. Its amplitude is $3.52$, only $64\%$ of the quasi-steady value
 $5.53$, and it lags its quasi-steady response $\Omega_1/\Omega_0$ by
 $79^{\circ}$, i.e.\ $0.22$ time units; since $F_{y,\mathrm{s}} < 0$, the
 physical $F_y$ is roughly in antiphase with $\Omega_1$. In
-the loop (Fig.~\ref{fig:F2main}, right) this appears as a single tilted,
-open, ellipse-like cycle around the straight quasi-steady line, traversed
+the loop (Fig.~\ref{fig:F2main}, right) this appears as a single open,
+ellipse-like loop around the straight quasi-steady line, traversed
 once per period: at $\Omega_1/\Omega_0 = 0$ the force is already at about
-$\mp 0.62$ instead of $0$. The delay comes from fluid inertia: the momentum
-added by the accelerating wall must diffuse across the gap, on the viscous
-time scale $\tau$ of Part~D, which is comparable to the period $P = 1$. The
-flow therefore cannot follow the forcing instantaneously, and the response is
-attenuated and shifted.
-% TODO: quote the value of tau (mu = 0.1) from Part D in the sentence above.
+$\mp 0.62$ instead of $0$. The delay comes from fluid inertia: the momentum added by the accelerating
+wall must first diffuse across the gap. With the diffusive penetration
+$\delta(t) \sim \sqrt{\nu t}$ of Part~D ($\nu = \mu/\rho = 0.1$), the
+diffusion time over the gap width is $d^2/\nu = 2.5$, comparable to the
+period $P = 1$: within one period the momentum penetrates only
+$\sqrt{\nu P} \approx 0.32$, about $60\%$ of the gap. The flow therefore
+cannot follow the forcing instantaneously, and the response is attenuated
+and shifted.
 
 The torque behaves like $F_y$ but amplifies instead: it leads its
 quasi-steady response by $32^{\circ}$ and its amplitude, $7.98$, exceeds the
-steady value $4.67$ by $70\%$. Mechanically, the wall not only drags the
-fluid along but also \emph{accelerates} it, and the acceleration term
-responds ahead of the quasi-steady drag.
+steady value $4.67$ by $70\%$. The wall accelerates the fluid while dragging
+it around, and the acceleration term responds ahead of the quasi-steady
+drag.
 
 \paragraph{Comparison with Part E.}
-Part~E followed the same kind of oscillating rotation for concentric
-cylinders, where symmetry leaves the torque as the only response. The
-eccentricity of Part~F adds a second channel: $F_x$, which is even in
-$\Omega_1$ and of double frequency. This even, quadratic behaviour has a
-steady counterpart in the radial pressure difference across the gap,
-$p(R_2) - p(R_1)$, which scales with $\Omega_0^2$ (Parts~C and E2); $F_x$ is
-the time-dependent version of such a quadratic quantity.
-% TODO: coordinate this comparison with the final version of Part E before
-% submitting: E's current figures show torque loops that are even and of
-% double frequency, so state explicitly which of our loops match E's once
-% the Part E text is final.
+Part~E studied the same oscillating rotation for concentric cylinders, where
+symmetry leaves the torque as the only response, and identified the two
+ingredients that also shape the response here. First, the phase shift between
+wall and fluid comes from the unsteady inertia term
+$\rho\,\partial\mathbf{v}/\partial t$, which matters whenever the viscous
+penetration depth $\delta = \sqrt{\nu P/\pi}$ is small compared with the gap
+(Part~E1); at $P = 1$ this gives $\delta/d = 0.36$, and accordingly $F_y$
+lags its quasi-steady response by $79^{\circ}$ and is attenuated to $64\%$.
+Second, the pressure-type part of the solution is quadratic: the centrifugal
+pressure difference across the gap, $p(R_2) - p(R_1)$, scales as
+$\rho\,\Omega_0^2$ (Parts~C and E2). $F_x$ is the time-dependent version of
+such a quadratic quantity, even in $\Omega_1$ and of double frequency.
+Because this force acts along the line of centres, through the axis of the
+inner cylinder, it exerts no torque about that axis: the $2\times$ amplitude
+of $T$ here is negligible ($0.002$), even though the concentric recorded
+torque of Part~E2 carries the quadratic $\Omega_0^2$ scaling.
 
 \paragraph{What Stokes would predict.}
 For Stokes flow no new simulation is needed. The Stokes equation is linear
 and contains no time derivative [1], so the response at every instant is the
 quasi-steady one, Eq.~\eqref{eq:qs}: $F_y/F_{y,\mathrm{s}} =
-\Omega_1/\Omega_0$ exactly -- the straight dashed line in
-Fig.~\ref{fig:F2main}, along which the loop collapses and is simply traversed
-up and down each period -- and $F_x = 0$ at all times, the dotted horizontal
-line: no figure eight, no frequency doubling, no mean. The differences
+\Omega_1/\Omega_0$ exactly, the straight dashed line in
+Fig.~\ref{fig:F2main}, onto which the loop collapses and along which it is
+simply traversed up and down each period. $F_x = 0$ at all times, the dotted
+horizontal line. There is no figure eight, no frequency doubling and no
+mean. The differences
 between the NS loops and these straight references are thus entirely due to
 inertia.
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.9\textwidth]{F2_timeseries.pdf}
+\includegraphics[width=0.9\textwidth]{Figures for F2/F2_timeseries.pdf}
 \caption{Time series over both periods. Top: $\Omega_1/\Omega_0$ (black
 dashed) and $F_x/F_{x,\mathrm{s}}$ (blue); bottom: $\Omega_1/\Omega_0$ and
 $F_y/F_{y,\mathrm{s}}$ (red). $F_x$ completes two oscillations per forcing

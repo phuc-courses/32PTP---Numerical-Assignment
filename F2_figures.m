@@ -1,24 +1,11 @@
-% Part F2 figures: forces on the cylinder during the time-dependent run
-% Omega1(t) = 10*sin(2*pi*t) about Omega0 = 10, period P = 1.
-%
-% Reads simulation_data.csv (t = 0 ... 2 in steps of 0.05, columns t, Fx, Fy, T).
-% Everything is normalised like in Part E:
-%   Omega1/Omega0 = sin(2*pi*t)
-%   Fx,steady = -1.9485, Fy,steady = -5.5283  (F1 steady run at Omega = +10)
-% so the quasi-steady references become simple curves:
-%   Fy/Fy,steady = Omega1/Omega0   (straight line)
-%   Fx/Fx,steady = (Omega1/Omega0)^2   (parabola)
-%
-% The last period, t = 1 ... 2, is periodic, so its 21 points form closed
-% curves. It feeds the main figure (forces versus Omega1/Omega0); the full
-% run feeds the supporting time-series figure.
-%
+% Part F2 figures from simulation_data.csv. Uses the periodic last period
+% t = 1 ... 2 (21 points, closed curves) for the force plots against
+% Omega1/Omega0. Forces are normalised like in Part E with
+% Fx,steady = -1.9485, Fy,steady = -5.5283 (F1 steady run at Omega = +10),
+% so the quasi-steady references are a parabola (Fx) and a line (Fy).
 % Output: PNG (300 dpi) and vector PDF, saved in "Figures for F2".
 
 clear; close all; clc;
-
-% always draw in the light theme (the option exists from R2025b on)
-try, set(groot,'DefaultFigureTheme','light'); catch, end
 
 %% Load data and normalise
 D = readtable('simulation_data.csv');
@@ -28,7 +15,6 @@ fxn = D.Fx/(-1.9485);   % Fx/Fx,steady
 fyn = D.Fy/(-5.5283);   % Fy/Fy,steady
 
 in = t >= 1 & t <= 2;  %last period: 21 points, curves close on themselves
-tp = t(in);
 omp = om(in);
 fxp = fxn(in);
 fyp = fyn(in);
@@ -36,15 +22,6 @@ fyp = fyn(in);
 blue = [0.00 0.35 0.78];  %colour for Fx
 red  = [0.70 0.05 0.15];  %colour for Fy
 grey = [0.35 0.35 0.35];  %colour for reference curves
-
-% quick console check of the numbers quoted in the report
-fprintf('points in last period: %d\n', nnz(in));
-fprintf('Fx/Fx,steady: min %.3f  max %.3f  at Omega1/Omega0 = 0: %.3f\n', ...
-        min(fxp), max(fxp), fxp(1));
-fprintf('Fy/Fy,steady: min %.3f  max %.3f  at Omega1/Omega0 = 0: %.3f\n', ...
-        min(fyp), max(fyp), fyp(1));
-fprintf('closure gap |f(2)-f(1)|: Fx %.4f  Fy %.4f\n', ...
-        abs(fxp(end)-fxp(1)), abs(fyp(end)-fyp(1)));
 
 %% Main figure: Fx and Fy versus Omega1/Omega0 (last period)
 fig1 = newfig(1000, 420);
@@ -58,8 +35,7 @@ ax1 = nexttile(tl); hold(ax1,'on'); box(ax1,'on'); grid(ax1,'on');
 ax1.GridAlpha = 0.3;  ax1.FontSize = 11;  ax1.LineWidth = 0.8;
 
 h_ns = plot(ax1, omp, fxp, '-', 'Color', blue, 'LineWidth', 1.5, ...
-            'Marker','o', 'MarkerSize',5, ...
-            'MarkerFaceColor','w', 'MarkerEdgeColor', blue);  %simulation
+            'Marker','o', 'MarkerSize',5, 'MarkerFaceColor','w');  %simulation
 h_qs = plot(ax1, ref, ref.^2, '--', 'Color', grey, 'LineWidth', 1.0);  %quasi-steady: parabola
 h_st = plot(ax1, [-1 1], [0 0], ':', 'Color', grey, 'LineWidth', 1.3); %Stokes: zero force
 
@@ -81,8 +57,7 @@ ax2 = nexttile(tl); hold(ax2,'on'); box(ax2,'on'); grid(ax2,'on');
 ax2.GridAlpha = 0.3;  ax2.FontSize = 11;  ax2.LineWidth = 0.8;
 
 h_ns2 = plot(ax2, omp, fyp, '-', 'Color', red, 'LineWidth', 1.5, ...
-             'Marker','o', 'MarkerSize',5, ...
-             'MarkerFaceColor','w', 'MarkerEdgeColor', red);   %simulation
+             'Marker','o', 'MarkerSize',5, 'MarkerFaceColor','w');   %simulation
 h_qs2 = plot(ax2, ref, ref, '--', 'Color', grey, 'LineWidth', 1.0);  %quasi-steady = Stokes: line
 
 % filled marker at the start point t = 1
@@ -105,11 +80,9 @@ tl2  = tiledlayout(2,1, 'TileSpacing','compact', 'Padding','compact');
 axT = nexttile(tl2); hold(axT,'on'); box(axT,'on'); grid(axT,'on');
 axT.GridAlpha = 0.3;  axT.FontSize = 11;  axT.LineWidth = 0.8;
 h_o1 = plot(axT, t, om,  '-', 'Color', blue, 'LineWidth', 1.5, ...
-            'Marker','o', 'MarkerSize',4, ...
-            'MarkerFaceColor','w', 'MarkerEdgeColor', blue);
+            'Marker','o', 'MarkerSize',4, 'MarkerFaceColor','w');
 h_f1 = plot(axT, t, fxn, '-', 'Color', red,  'LineWidth', 1.5, ...
-            'Marker','o', 'MarkerSize',4, ...
-            'MarkerFaceColor','w', 'MarkerEdgeColor', red);
+            'Marker','o', 'MarkerSize',4, 'MarkerFaceColor','w');
 xlim(axT, [0 2]);  ylim(axT, [-1.15 1.15]);
 xticks(axT, 0:0.25:2);  yticks(axT, -1:0.5:1);
 ylabel(axT, 'F_x/F_{x,steady}');
@@ -121,11 +94,9 @@ shade(axT, 1, 2); %highlight the analysed period
 axB = nexttile(tl2); hold(axB,'on'); box(axB,'on'); grid(axB,'on');
 axB.GridAlpha = 0.3;  axB.FontSize = 11;  axB.LineWidth = 0.8;
 h_o2 = plot(axB, t, om,  '-', 'Color', blue, 'LineWidth', 1.5, ...
-            'Marker','o', 'MarkerSize',4, ...
-            'MarkerFaceColor','w', 'MarkerEdgeColor', blue);
+            'Marker','o', 'MarkerSize',4, 'MarkerFaceColor','w');
 h_f2 = plot(axB, t, fyn, '-', 'Color', red,  'LineWidth', 1.5, ...
-            'Marker','o', 'MarkerSize',4, ...
-            'MarkerFaceColor','w', 'MarkerEdgeColor', red);
+            'Marker','o', 'MarkerSize',4, 'MarkerFaceColor','w');
 xlim(axB, [0 2]);  ylim(axB, [-1.15 1.15]);
 xticks(axB, 0:0.25:2);  yticks(axB, -1:0.5:1);
 xlabel(axB, 'Time');  ylabel(axB, 'F_y/F_{y,steady}');
@@ -147,12 +118,7 @@ fprintf('figures exported to "%s"\n', out);
 
 % White figure of w-by-h pixels in the light theme.
 function fig = newfig(w, h)
-    try
-        fig = figure('Color','w', 'Units','pixels', ...
-                     'Position',[80 80 w h], 'Theme','light');
-    catch                       % older MATLAB: no 'Theme' option
-        fig = figure('Color','w', 'Units','pixels', 'Position',[80 80 w h]);
-    end
+    fig = figure('Color','w', 'Position',[80 80 w h], 'Theme','light');
 end
 
 % Draws small arrowheads pointing along the curve direction.
@@ -170,8 +136,7 @@ function arrows(x, y, c, L, idx)
         dy = y(i1) - y(i0);
         d  = hypot(dx, dy);
         quiver(x(k), y(k), dx/d*L, dy/d*L, 0, 'Color', c, ...
-               'LineWidth', 1.1, 'MaxHeadSize', 0.7, ...
-               'AutoScale', 'off', 'ShowArrowHead', 'on');
+               'LineWidth', 1.1, 'MaxHeadSize', 0.7, 'AutoScale', 'off');
     end
 end
 

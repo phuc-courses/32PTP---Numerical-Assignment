@@ -1,0 +1,57 @@
+% Paste-ready additions to the report appendices for Part F.
+% The appendices live in the Overleaf project (main.tex's appendix files are
+% not in this repo), so these blocks are written to be adapted to whatever
+% entry format Appendix A and B already use.
+% Cross-references (\ref{fig:F2main} etc.) resolve once pasted into the full
+% report; they do not resolve if this file is compiled on its own.
+
+% ---------------------------------------------------------------------------
+% Appendix A: scripts used in Part F
+% (F2_figures.m, F2_stats.m and Webnutils-data-csv.js are in the repo.)
+% ---------------------------------------------------------------------------
+
+\paragraph{F2\_figures.m}
+MATLAB script that reads \texttt{simulation\_data.csv}, normalises the
+forces with the steady values of Part~F1 and produces the two figures of
+Part~F2 (the force loops and the time series), saved as PNG and vector PDF.
+
+\paragraph{F2\_stats.m}
+MATLAB script that fits a constant plus the first and second harmonics of
+$\sin(2\pi t)$ to the last period of each recorded signal and prints the
+harmonic amplitudes, the phase lags relative to the quasi-steady responses
+and the periodicity checks quoted in Part~F2
+(Table~\ref{tab:F2harmonics}).
+
+\paragraph{Webnutils-data-csv.js}
+Browser-console script that steps through the time levels of a webnutils
+run page, reads the recorded quantities at each level and exports them to
+\texttt{simulation\_data.csv}.
+
+% ---------------------------------------------------------------------------
+% Appendix B: Part F simulation runs
+% All runs: mu = 0.1, rho = 1, R1 = 0.5, R2 = 1, e = 0.2, quadratic elements
+% of size 0.05. The run names double as link texts, so no URL overflows.
+% Link-to-run assignment confirmed against the run order of README.md.
+% ---------------------------------------------------------------------------
+
+\begin{table}[htbp]
+\centering
+\caption{Part~F simulation runs. All runs use $\mu = 0.1$, $\rho = 1$,
+$R_1 = 0.5$, $R_2 = 1$, $e = 0.2$ and quadratic elements of size $0.05$.}
+\label{tab:runsF}
+\begin{tabular}{lllll}
+\toprule
+Part & Model & $\Omega_1$ & Method & Run (link) \\
+\midrule
+F1 & Navier--Stokes & $+10$ & steady
+  & \href{https://tue-ap.evalf.io/apps/!58UmbLmqjXm/versions/!jEgbpmup4uJ/runs/!XR1g8sDVUph}{F1 NS Omega+10 mu0.1 e0.2 steady} \\
+F1 & Navier--Stokes & $-10$ & steady
+  & \href{https://tue-ap.evalf.io/apps/!58UmbLmqjXm/versions/!jEgbpmup4uJ/runs/!hHnfmpnE7RQ}{F1 NS Omega-10 mu0.1 e0.2 steady} \\
+F1 & Stokes & $+10$ & steady
+  & \href{https://tue-ap.evalf.io/apps/!58UmbLmqjXm/versions/!jEgbpmup4uJ/runs/!V38UqfPKg6F}{F1 Stokes Omega+10 mu0.1 e0.2 steady} \\
+F2 & Navier--Stokes & $10\sin(2\pi t)$ & Crank--Nicolson,
+  $\Delta t = 0.05$, $t_{\mathrm{end}} = 2$
+  & \href{https://tue-ap.evalf.io/apps/!58UmbLmqjXm/versions/!jEgbpmup4uJ/runs/!AHCFVYMnVSY}{F2 NS Omega10sin(2pi t) mu0.1 e0.2 CN} \\
+\bottomrule
+\end{tabular}
+\end{table}

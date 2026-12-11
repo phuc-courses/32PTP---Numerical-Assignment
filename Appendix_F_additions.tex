@@ -232,7 +232,9 @@ fprintf('half-period repeat of Fx: %.4f\n', ...
 $R_1 = 0.5$, $R_2 = 1$, $e = 0.2$ and quadratic elements of size $0.05$.}
 \label{tab:runsF}
 \small
-\noindent\begin{tabularx}{\linewidth}{@{}ll>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}X@{}}
+\setlength{\aboverulesep}{0pt}  % keep the vertical lines touching the rules
+\setlength{\belowrulesep}{0pt}
+\noindent\begin{tabularx}{\linewidth}{|l|l|>{\raggedright\arraybackslash}p{3.0cm}|>{\raggedright\arraybackslash}X|}
 \toprule
 Model & $\Omega_1$ & Method & Run (link) \\
 \midrule

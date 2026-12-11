@@ -1,7 +1,10 @@
+\section{Part F}
 \paragraph{F2\_figures.m}
-MATLAB script that reads \texttt{simulation\_data.csv}, normalises the
-forces with the steady values of Part~F1 and produces the two figures of
-Part~F2 (the force loops and the time series), saved as PNG and vector PDF.
+MATLAB script for the figures of Part~F2.
+It reads \texttt{simulation\_data.csv}.
+It normalizes the forces with the steady values of Part~F1.
+It produces two figures: the force loops and the time series.
+Both are saved as PNG and as vector PDF.
 
 \begin{lstlisting}[language=Matlab]
 clear; close all; clc;
@@ -13,12 +16,12 @@ FYS = -5.5283;
 
 %% Load data and normalise
 D = readtable('simulation_data.csv');
-t = D.t;  % time, 0 ... 2
+t = D.t;  % 0-2
 om = sin(2*pi*t);   % Omega1/Omega0 (Omega1 = OM0*sin(2*pi*t))
 fxn = D.Fx/FXS;   % Fx/Fx,steady
 fyn = D.Fy/FYS;   % Fy/Fy,steady
 
-in = t >= 1 - 1e-9 & t <= 2 + 1e-9;  %last period: 21 points, curves close on themselves
+in = t >= 1 - 1e-9 & t <= 2 + 1e-9;  %last period: 21 points
 omp = om(in);
 fxp = fxn(in);
 fyp = fyn(in);
@@ -28,9 +31,9 @@ red  = [0.70 0.05 0.15];  %colour for Fy
 grey = [0.35 0.35 0.35];  %colour for reference curves
 black = [0.00 0.00 0.00];  %colour for Omega1 (time series)
 
-%% Main figure: Fx and Fy versus Omega1/Omega0 (last period)
+%% Main figure: Fx and Fy vs Omega1/Omega0 (last period)
 % drawn at final print size: width \textwidth ~ 6.3 in in the report
-fig1 = newfig(6.3, 3.7);
+fig1 = figure('Color','w', 'Units','inches', 'Position',[2 2 6.3 3.7]);
 tl   = tiledlayout(1,2, 'TileSpacing','compact', 'Padding','compact');
 title(tl, sprintf('\\Omega_0 = %g,  P = 1', OM0), 'FontSize', 10, 'FontWeight', 'bold');
 
@@ -81,8 +84,8 @@ legend(ax2, [h_ns2 h_qs2 h_s2], ...
        {'Navier-Stokes','quasi-steady / Stokes (\propto \Omega)','start, t = 1'}, ...
        'Location','northwest', 'FontSize', 8);
 
-%% Supporting figure: time series, analysed period t = 1 ... 2 shaded
-fig2 = newfig(5.7, 4.05);
+%% Supporting figure: time series, analysed period t = 1 -> 2 shaded
+fig2 = figure('Color','w', 'Units','inches', 'Position',[2 2 5.7 4.05]);
 tl2  = tiledlayout(2,1, 'TileSpacing','compact', 'Padding','compact');
 
 % top: Omega1/Omega0 and Fx
@@ -119,32 +122,21 @@ text(axB, 1.25, -0.95, 'analysed period', 'HorizontalAlignment', 'center', ...
      'FontSize', 8, 'Color', grey);
 
 %% Export
-% PNG at 300 dpi for quick viewing, vector PDF for the LaTeX report
 out = 'Figures for F2';
 if ~exist(out, 'dir'), mkdir(out); end
 exportgraphics(fig1, fullfile(out,'F2_main_forces.png'), 'Resolution', 300);
 exportgraphics(fig1, fullfile(out,'F2_main_forces.pdf'), 'ContentType','vector');
 exportgraphics(fig2, fullfile(out,'F2_timeseries.png'),  'Resolution', 300);
 exportgraphics(fig2, fullfile(out,'F2_timeseries.pdf'),  'ContentType','vector');
-fprintf('figures exported to "%s"\n', out);
 
 %% Local functions
 
-% White figure of w-by-h inches in the light theme (final print size).
-function fig = newfig(w, h)
-    try                                % 'Theme' needs R2025a or newer
-        fig = figure('Color','w', 'Units','inches', 'Position',[2 2 w h], 'Theme','light');
-    catch                              % older MATLAB: plain white figure
-        fig = figure('Color','w', 'Units','inches', 'Position',[2 2 w h]);
-    end
-end
-
 % Draws small arrowheads pointing along the curve direction.
-% ax: axes to draw in
-% x, y: points of the (closed) curve
-% c: arrow colour
-% L: arrow length in axis units
-% idx: segment start indices; each arrow sits halfway between two markers
+%ax: axes to draw in
+%x, y: points of the (closed) curve
+%c: arrow colour
+%L: arrow length in axis units
+%idx: segment start indices; each arrow sits halfway between two markers
 function arrows(ax, x, y, c, L, idx)
     n = numel(x);
     for k = idx
@@ -157,66 +149,58 @@ function arrows(ax, x, y, c, L, idx)
     end
 end
 
-% Shades the strip between x0 and x1 in very light gray, behind the curves.
+% Shades the strip between x0 and x1 in very light gray
 function shade(ax, x0, x1)
     yl = ylim(ax);
     p  = patch(ax, [x0 x1 x1 x0], [yl(1) yl(1) yl(2) yl(2)], ...
                [0.45 0.45 0.45], 'FaceAlpha', 0.15, 'EdgeColor', 'none');
-    uistack(p, 'bottom');       % move the patch behind the plotted curves
+    uistack(p, 'bottom');  %move behind the curves
 end
 \end{lstlisting}
 
 \paragraph{F2\_stats.m}
-MATLAB script that fits a constant plus the first and second harmonics of
-$\sin(2\pi t)$ to the last period of $F_x$ and $F_y$; its output is the set
-of values quoted in Part~F2 (Table~\ref{tab:F2harmonics}).
+MATLAB script that fits a constant plus the first and second harmonics of $\sin(2\pi t)$ to the last period of $F_x$ and $F_y$
 
 \begin{lstlisting}[language=Matlab]
-
 clear; close all; clc;
 
-FXS = -1.9485;  FYS = -5.5283;          %F1 steady values at Omega1 = +10
+FXS = -1.9485;  FYS = -5.5283; %F1 steady values at Omega1 = +10
 
 %% Load data and select the last period
 D = readtable('simulation_data.csv');
 t = D.t;  w = 2*pi;
 
 in = t >= 1 - 1e-9;   %last period: 21 points
-tp = t(in) - 1;         %time within the period, 0 ... 1
+tp = t(in) - 1;   %time within the period, 0-1
 M = [ones(size(tp)), cos(w*tp), sin(w*tp), cos(2*w*tp), sin(2*w*tp)];  %fit matrix: constant, cos/sin at w and 2w
 
 %% Harmonic fit of both signals
-sig = {'Fx', D.Fx(in); 'Fy', D.Fy(in)};
-c = zeros(2,5);  amp1 = zeros(2,1);  amp2 = zeros(2,1);
-for i = 1:2
-    c(i,:) = (M \ sig{i,2})   %fit coefficients
-    amp1(i) = hypot(c(i,2), c(i,3));  %1x amplitude
-    amp2(i) = hypot(c(i,4), c(i,5));  %2x amplitude
-end
+c = [M \ D.Fx(in), M \ D.Fy(in)]';   %fit coefficients
+amp1 = hypot(c(:,2), c(:,3));  %1x amplitude
+amp2 = hypot(c(:,4), c(:,5));  %2x amplitude
 
-% Fy phase, written as A cos(w t' + th); the quasi-steady reference is
-% Fy_qs = FYS sin(w t') = |FYS| cos(w t' + 90 deg)   (FYS < 0)
+% Fy phase, written as A cos(w t' + th)
+% Fy_qs = FYS sin(w t') = |FYS| cos(w t' + 90 deg)
 lagFy = 90 - atan2(-c(2,3), c(2,2))*180/pi; %positive: Fy lags its quasi-steady response
 
-%% Summary: the numbers of Table 6.2 plus the Fy lag
+%% Summary
 res = table(c(:,1), amp1, amp2, [NaN; lagFy], 'VariableNames', ...
     {'mean', 'amp1x', 'amp2x', 'lag_deg'}, 'RowNames', {'Fx', 'Fy'});
 disp(res)
 
-%% Remaining values quoted in Part F2
+%% remaning values quoted in F2
 fprintf('quasi-steady from F1: Fx mean %.3f, Fx 2x amp %.3f, Fy 1x amp %.3f\n', ...
         FXS/2, abs(FXS)/2, abs(FYS));
 fprintf('simulated / quasi-steady: %.2f, %.2f, %.2f\n', ...
         c(1,1)/(FXS/2), amp2(1)/(abs(FXS)/2), amp1(2)/abs(FYS));
-fprintf('Fx/Fx,s range %+.3f ... %+.3f;  at Omega1 = 0 (t = 1): Fx %+.3f, Fy %+.3f\n', ...
-        min(sig{1,2}/FXS), max(sig{1,2}/FXS), ...
-        D.Fx(t >= 1-1e-9 & t <= 1+1e-9)/FXS, D.Fy(t >= 1-1e-9 & t <= 1+1e-9)/FYS);
+fprintf('at Omega1 = 0 (t = 1): Fy %+.3f\n', D.Fy(t >= 1-1e-9 & t <= 1+1e-9)/FYS);
 
-%% Half-period check: Fx repeats after half a period (2x frequency)
+%% Half-period check
 h1 = tp <= 0.5 - 1e-9;
 m  = h1 & tp >= 0.05 - 1e-9; %avoid extrapolation at t' = 0
+fx = D.Fx(in);
 fprintf('half-period repeat of Fx: %.4f\n', ...
-        max(abs(interp1(tp(~h1) - 0.5, sig{1,2}(~h1), tp(m)) - sig{1,2}(m))));
+        max(abs(interp1(tp(~h1) - 0.5, fx(~h1), tp(m)) - fx(m))));
 \end{lstlisting}
 % ---------------------------------------------------------------------------
 % Appendix B: Part F simulation runs

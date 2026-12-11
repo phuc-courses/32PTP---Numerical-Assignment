@@ -28,7 +28,8 @@ black = [0.00 0.00 0.00];  %colour for Omega1 (time series)
 
 %% Main figure: Fx and Fy versus Omega1/Omega0 (last period)
 % drawn at final print size: width \textwidth ~ 6.3 in in the report
-fig1 = newfig(6.3, 3.7);
+% (on R2025a or newer, add 'Theme','light' if you run MATLAB in dark mode)
+fig1 = figure('Color','w', 'Units','inches', 'Position',[2 2 6.3 3.7]);
 tl   = tiledlayout(1,2, 'TileSpacing','compact', 'Padding','compact');
 title(tl, sprintf('\\Omega_0 = %g,  P = 1', OM0), 'FontSize', 10, 'FontWeight', 'bold');
 
@@ -80,7 +81,7 @@ legend(ax2, [h_ns2 h_qs2 h_s2], ...
        'Location','northwest', 'FontSize', 8);
 
 %% Supporting figure: time series, analysed period t = 1 ... 2 shaded
-fig2 = newfig(5.7, 4.05);
+fig2 = figure('Color','w', 'Units','inches', 'Position',[2 2 5.7 4.05]);
 tl2  = tiledlayout(2,1, 'TileSpacing','compact', 'Padding','compact');
 
 % top: Omega1/Omega0 and Fx
@@ -124,18 +125,8 @@ exportgraphics(fig1, fullfile(out,'F2_main_forces.png'), 'Resolution', 300);
 exportgraphics(fig1, fullfile(out,'F2_main_forces.pdf'), 'ContentType','vector');
 exportgraphics(fig2, fullfile(out,'F2_timeseries.png'),  'Resolution', 300);
 exportgraphics(fig2, fullfile(out,'F2_timeseries.pdf'),  'ContentType','vector');
-fprintf('figures exported to "%s"\n', out);
 
 %% Local functions
-
-% White figure of w-by-h inches in the light theme (final print size).
-function fig = newfig(w, h)
-    try                                % 'Theme' needs R2025a or newer
-        fig = figure('Color','w', 'Units','inches', 'Position',[2 2 w h], 'Theme','light');
-    catch                              % older MATLAB: plain white figure
-        fig = figure('Color','w', 'Units','inches', 'Position',[2 2 w h]);
-    end
-end
 
 % Draws small arrowheads pointing along the curve direction.
 % ax: axes to draw in
